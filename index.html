@@ -1,49 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Diwali Crackers Shop</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔥 Diwali Cracker Shop 🔥</title>
+  <style>
+    /* Global */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+    h1 { text-align: center; margin: 20px 0; }
+
+    /* Sticky COD Banner */
+    .sticky-cod {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #fff4e5;
+      color: #5a3600;
+      padding: 8px;
+      text-align: center;
+      border-bottom: 1px solid #fde1b5;
+      z-index: 999;
+      font-weight: bold;
+    }
+
+    /* Logo */
+    .logo {
+      background-color: #666;
+      color: white;
+      text-align: center;
+      font-size: 28px;
+      padding: 16px;
+      margin-top: 32px;
+    }
+
+    /* Slideshow */
+    .slideshow-container {
+      max-width: 1000px;
+      margin: 20px auto;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: lightgrey;
+    }
+    .mySlides { display: none; }
+    .mySlides img { width: 100%; height: 400px; object-fit: cover; }
+    .text {
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      position: absolute;
+      bottom: 20px;
+      left: 50%; transform: translateX(-50%);
+      text-shadow: 2px 2px 5px black;
+    }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute; top: 50%;
+      padding: 16px;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      user-select: none;
+      background: rgba(0,0,0,0.4);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+    .next { right: 10px; }
+    .prev { left: 10px; }
+    .dot-container { text-align: center; margin: 10px 0; }
+    .dot {
+      height: 12px; width: 12px;
+      margin: 0 4px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .dot.active { background: #333; }
+
+    /* Products */
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 12px;
+      text-align: center;
+    }
+    .card img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
+    .price { margin-top: 8px; }
+    .mrp { text-decoration: line-through; color: #888; font-size: 14px; }
+    .actual { color: #d32f2f; font-weight: bold; margin-left: 8px; }
+    .btn {
+      background: #0f62fe;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn.ghost {
+      background: #fff;
+      border: 1px solid #0f62fe;
+      color: #0f62fe;
+    }
+    .qty-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .qty-controls button {
+      width: 32px; height: 32px;
+      border: none; border-radius: 50%;
+      background: #0f62fe; color: white;
+      font-size: 18px; cursor: pointer;
+    }
+
+    /* Cart Summary */
+    .cart-summary {
+      margin: 20px auto;
+      padding: 16px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      max-width: 400px;
+    }
+    
+    /* Cart Modal */
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; }
+    .modal-content { background:#fff; padding:20px; border-radius:10px; width:90%; max-width:500px; max-height:80%; overflow-y:auto; }
+    .modal-content h2 { margin-top:0; }
+    .cart-item { display:flex; align-items:center; margin-bottom:12px; }
+    .cart-item img { width:60px; height:60px; object-fit:cover; border-radius:6px; margin-right:12px; }
+    .cart-item-info { flex:1; }
+    .close-btn { background:#d32f2f; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; float:right; }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Diwali Crackers Shop</h1>
-    <p class="quote">"Light up your life this Diwali with joy and sparkle!" ✨🪔</p>
-  </header>
 
-  <main>
-    <section id="catalog">
-      <h2>Cracker Catalog</h2>
-      <div id="items-container"></div>
-    </section>
+  <!-- COD Banner -->
+  <div class="sticky-cod">⚠️ COD Only — Do Not Pay Online</div>
 
-    <section id="cart">
-      <h2>Your Cart</h2>
-      <ul id="cart-items"></ul>
-      <p>Total: ₹<span id="cart-total">0</span></p>
-    </section>
+  <!-- Logo -->
+  <div class="logo">🔥 Diwali Cracker Shop 🔥</div>
 
-    <section id="order-form">
-      <h2>Place Your Order</h2>
-      <form id="orderForm">
-        <label for="name">Name</label>
-        <input type="text" id="name" placeholder="Your full name" required />
+  <!-- Slideshow -->
+  <div class="slideshow-container">
+    <div class="mySlides fade">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2020/9/MJ/AF/UK/104567938/diwali-crackers-gift-boxes-1000x1000.jpeg">
+      <div class="text">Celebration Packs</div>
+    </div>
+    <div class="mySlides fade">
+      <img src="https://img.freepik.com/premium-photo/children-bursting-firecrackers-diwali-celebrations-diwali-firework-diwali-images_1037362-606.jpg?w=2000">
+      <div class="text">Kids Safe Crackers</div>
+    </div>
+    <div class="mySlides fade">
+      <img src="https://media.istockphoto.com/photos/indian-family-celebrating-diwali-festival-with-fire-crackers-picture-id698710824?k=20&m=698710824&s=612x612&w=0&h=rmuV9NO-7D1ClGOksWR_CHvnibo4BJaOYw9QVpEQ6Tc=" style="width:100%">
+      <div class="text">Family Combos</div>
+    </div>
 
-        <label for="phone">Phone</label>
-        <input type="tel" id="phone" placeholder="Mobile number" required />
 
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Email address" required />
+<div class="mySlides fade">
+  <img src="https://img.freepik.com/premium-photo/fireworks-display-top-black-background-sparkler_259293-26352.jpg" style="width:100%">
+  <div class="text">Sparklers</div>
+</div>
+<div class="mySlides fade">
+  
+  <img src="https://2.bp.blogspot.com/-_2_nnzO8l1w/UmaLEUJT1gI/AAAAAAAAJ7A/HFYYWp_A298/s400/diwali_gifts_express1._diwali-crackers-kaju-sweet-with-mix-roses.jpg" style="width:100%">
+  <div class="text">Premium Gift Packs</div>
+</div>
+<div class="mySlides fade" >
 
-        <label for="address">Address</label>
-        <textarea id="address" placeholder="Delivery address" required></textarea>
+  <img src="https://img.freepik.com/premium-vector/diwali-sale-offers-poster-design-with-festival-crackers_1017-10769.jpg" style="width:100%">
+  <div class="text">Last-minute Offers</div>
+</div>
 
-        <button type="submit">Submit Order</button>
-      </form>
-    </section>
-  </main>
 
-  <script src="app.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a class="prev" onclick="plusSlides(-1)">❮</a>
+    <a class="next" onclick="plusSlides(1)">❯</a>
+  </div>
+  <div class="dot-container">
+    <span class="dot" onclick="currentSlide(1)"></span> 
+    <span class="dot" onclick="currentSlide(2)"></span> 
+    <span class="dot" onclick="currentSlide(3)"></span>
+  </div>
+
+  <!-- Product Cards -->
+  <div class="product-container" id="productContainer"></div>
+
+ 
+  
+   <!-- Cart Modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeCart()">X</button>
+      <h2>🛒 Your Cart</h2>
+      <div id="cartItemsList"></div>
+      <h3 id="cartTotal"></h3>
+    </div>
+  </div>
+
+  <script>
+    /* --- Slideshow --- */
+    let slideIndex = 1;
+    showSlides(slideIndex);
+    function plusSlides(n) { showSlides(slideIndex += n); }
+    function currentSlide(n) { showSlides(slideIndex = n); }
+    function showSlides(n) {
+      let i, slides = document.getElementsByClassName("mySlides"),
+          dots = document.getElementsByClassName("dot");
+      if (n > slides.length) slideIndex = 1;
+      if (n < 1) slideIndex = slides.length;
+      for (i = 0; i < slides.length; i++) slides[i].style.display = "none";
+      for (i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+      slides[slideIndex-1].style.display = "block";
+      dots[slideIndex-1].classList.add("active");
+    }
+
+    /* --- Products + Cart --- */
+    const PRODUCTS = [
+      { id: 1, name: "Small Sparklers (10 cm)", mrp: 200, price: 50, img: "https://tse4.mm.bing.net/th/id/OIP.YzXj6XyBEpPtecC30MRu-wHaHa" },
+      { id: 2, name: "Medium Sparklers (15 cm)", mrp: 250, price: 120, img: "https://skrpyropark.com/wp-content/uploads/2025/01/10-Cm-green.png" },
+      { id: 3, name: "Large Sparklers (20 cm)", mrp: 300, price: 220, img: "https://i1.wp.com/weddingsparklersusa.com/wp-content/uploads/2013/11/showtime-36-sparklers-new-1020.jpg" },
+      { id: 4, name: "Colored Sparklers", mrp: 200, price: 150, img: "https://billwebstudio.com/projects/Zamshin/buysparklers/wp-content/uploads/2020/05/NeonSparklers_web.jpg" },
+      { id: 5, name: "Zigzag Sparklers", mrp: 250, price: 120, img: "https://tse3.mm.bing.net/th/id/OIP.MD6CgvO3qcOFBTFybk6YxQHaHa" },
+      { id: 6, name: "Floral Sparklers", mrp: 300, price: 220, img: "https://tse4.mm.bing.net/th/id/OIP.2eT2clLMY77HHIZUhTxeYgHaE8" }
+    ];
+    let CART = {};
+    const productContainer = document.getElementById("productContainer");
+
+    function renderProducts() {
+      productContainer.innerHTML = "";
+      PRODUCTS.forEach(p => {
+        const qty = CART[p.id] || 0;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div class="price">
+            <span class="mrp">₹${p.mrp}</span>
+            <span class="actual">₹${p.price}</span>
+          </div>
+          <div id="controls-${p.id}">
+            ${ qty === 0
+              ? `<button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>`
+              : `
+                <div class="qty-controls">
+                  <button onclick="changeQty(${p.id}, -1)">-</button>
+                  <span>${qty}</span>
+                  <button onclick="changeQty(${p.id}, 1)">+</button>
+                </div>
+                <button class="btn ghost" onclick="goToCart()">Go to Cart</button>
+              `
+            }
+          </div>
+        `;
+        productContainer.appendChild(card);
+      });
+      updateCartSummary();
+    }
+    function addToCart(id) { CART[id] = 1; renderProducts(); }
+    function changeQty(id, delta) {
+      if (!CART[id]) CART[id] = 0;
+      CART[id] += delta;
+      if (CART[id] <= 0) delete CART[id];
+      renderProducts();
+    }
+    function updateCartSummary() {
+      const totalItems = Object.values(CART).reduce((a, b) => a + b, 0);
+      document.getElementById("cartItems").textContent = `${totalItems} items`;
+    }
+    function closeCart(){
+      document.getElementById("cartModal").style.display="none";
+    }
+    function goToCart(){
+      const cartList=document.getElementById("cartItemsList");
+      const cartTotal=document.getElementById("cartTotal");
+      cartList.innerHTML="";
+      let total=0;
+      for(const [id,qty] of Object.entries(CART)){
+        const product=PRODUCTS.find(p=>p.id==id);
+        const item=document.createElement("div");
+        item.className="cart-item";
+        item.innerHTML=`
+          <img src="${product.img}" alt="${product.name}">
+          <div class="cart-item-info">
+            <strong>${product.name}</strong><br>
+            Qty: ${qty} × ₹${product.price}
+          </div>
+          <div>₹${qty*product.price}</div>
+        `;
+        cartList.appendChild(item);
+        total+=qty*product.price;
+      }
+      cartTotal.textContent="Total: ₹"+total;
+      document.getElementById("cartModal").style.display="flex";
+    }
+
+    // Initial Render
+    renderProducts();
+  </script>
 </body>
 </html>
+
+
+
+
+
