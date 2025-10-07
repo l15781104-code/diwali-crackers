@@ -1,43 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🔥 Diwali Cracker Shop 🔥</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cracker Shop — Prototype</title>
   <style>
-    /* Global */
-    body {
-      font-family: Arial, sans-serif;
-      background: #f8f8f8;
-      margin: 0;
-      padding: 0;
-    }
-    h1 { text-align: center; margin: 20px 0; }
-
-    /* Sticky COD Banner */
-    .sticky-cod {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      background: #fff4e5;
-      color: #5a3600;
-      padding: 8px;
+    :root{--accent:#0f62fe;--bg:#fafafa;--card:#fff;--muted:#666}
+    *{box-sizing:border-box;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+    body{margin:0;background:var(--bg);color:#111}
+    header{position:sticky;top:48px;background:#fff;padding:12px 16px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:12px;z-index:5}
+    .logo{font-weight:700;color:var(--accent)}
+    .hero{padding:18px;background:linear-gradient(90deg,#fff 0,#f8fbff 100%)}
+    .carousel{display:flex;gap:12px;overflow:auto;padding-bottom:8px}
+    .offer{min-width:260px;background:linear-gradient(135deg,#ffe9e9,#fff);padding:14px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .cats{display:flex;gap:10px;padding:12px 0;overflow:auto}
+    .cat{background:var(--card);padding:8px 12px;border-radius:999px;border:1px solid #eee;white-space:nowrap}
+    main{padding:16px;max-width:1100px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px, 1fr));gap:12px;padding: 20px}
+    .card{padding:8px;border-radius:10px;border:1px solid #eee;display:flex;flex-direction:column;gap:6px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 12px;
       text-align: center;
-      border-bottom: 1px solid #fde1b5;
-      z-index: 999;
-      font-weight: bold;
     }
+    .card img{width:100%; height: 140px; object-fit: cover; border-radius: 8px; }
+    
+    .card .row{display:flex;justify-content:space-between;align-items:center}
+    
+    .card .mrp { text-decoration: line-through;color:red; font-size: 14px; }
+    .btn{background:var(--accent);color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #ddd;color:var(--accent)}
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:var(--accent);color:#fff;padding:12px;border-radius:999px;box-shadow:0 6px 20px rgba(15,98,254,.18);z-index:60}
+    .cart-drawer{position:fixed;right:0;top:0;height:100vh;width:360px;background:#fff;box-shadow:-6px 0 30px rgba(0,0,0,.08);transform:translateX(100%);transition:transform .28s;z-index:70;padding:14px;display:flex;flex-direction:column}
+    .cart-drawer.open{transform:translateX(0)}
+    .cart-list{flex:1;overflow:auto;margin-top:8px}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #f0f0f0}
+    .small{font-size:13px;color:var(--muted)}
+    .sticky-cod{position:fixed;left:0;right:0;top:0;background:#fff4e5;color:#5a3600;padding:8px;text-align:center;border-bottom:1px solid #fde1b5;z-index:999}
+    .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.36);display:none;align-items:center;justify-content:center;z-index:80}
+    .modal-back.open{display:flex}
+    .modal{background:#fff;padding:18px;border-radius:12px;min-width:320px;max-width:420px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    .input{padding:8px;border-radius:8px;border:1px solid #ddd}
+    .shop-info{margin-top:10px;padding:10px;border-radius:8px;background:#fff;border:1px dashed #eee}
+    .order-confirm{padding:20px;text-align:center}
+    .progress{height:8px;background:#f0f0f0;border-radius:8px;overflow:hidden;margin:12px 0}
+    .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ef0a6,#0fb0ff)}
+    footer{padding:18px;text-align:center;color:#777}
+    @media(max-width:640px){.cart-drawer{width:100%}}
+    
+        /* Popup (Modal) */
+.modal1 {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
 
-    /* Logo */
-    .logo {
-      background-color: #666;
-      color: white;
-      text-align: center;
-      font-size: 28px;
-      padding: 16px;
-      margin-top: 32px;
-    }
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  animation: popin 0.3s ease;
+}
 
-    /* Slideshow */
+@keyframes popin {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+    
+     /* Slideshow */
     .slideshow-container {
       max-width: 1000px;
       margin: 20px auto;
@@ -81,267 +126,545 @@
       cursor: pointer;
     }
     .dot.active { background: #333; }
-
-    /* Products */
-    .product-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
+     footer {
+      margin-top: 40px;
       padding: 20px;
-    }
-    .card {
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      padding: 12px;
       text-align: center;
+      background: #222;
+      color: #fff;
     }
-    .card img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
-    .price { margin-top: 8px; }
-    .mrp { text-decoration: line-through; color: #888; font-size: 14px; }
-    .actual { color: #d32f2f; font-weight: bold; margin-left: 8px; }
-    .btn {
-      background: #0f62fe;
-      color: white;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-top: 10px;
+    footer a {
+      color: #0af;
+      text-decoration: none;
     }
-    .btn.ghost {
-      background: #fff;
-      border: 1px solid #0f62fe;
-      color: #0f62fe;
+    footer a:hover {
+      text-decoration: underline;
     }
-    .qty-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .qty-controls button {
-      width: 32px; height: 32px;
-      border: none; border-radius: 50%;
-      background: #0f62fe; color: white;
-      font-size: 18px; cursor: pointer;
-    }
-
-    /* Cart Summary */
-    .cart-summary {
-      margin: 20px auto;
-      padding: 16px;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-      max-width: 400px;
-    }
-    
-    /* Cart Modal */
-    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; }
-    .modal-content { background:#fff; padding:20px; border-radius:10px; width:90%; max-width:500px; max-height:80%; overflow-y:auto; }
-    .modal-content h2 { margin-top:0; }
-    .cart-item { display:flex; align-items:center; margin-bottom:12px; }
-    .cart-item img { width:60px; height:60px; object-fit:cover; border-radius:6px; margin-right:12px; }
-    .cart-item-info { flex:1; }
-    .close-btn { background:#d32f2f; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; float:right; }
   </style>
 </head>
 <body>
+  <div class="sticky-cod" id="codBanner">COD only — Do not pay online</div>
 
-  <!-- COD Banner -->
-  <div class="sticky-cod">⚠️ COD Only — Do Not Pay Online</div>
-
-  <!-- Logo -->
-  <div class="logo">🔥 Diwali Cracker Shop 🔥</div>
-
-  <!-- Slideshow -->
-  <div class="slideshow-container">
-    <div class="mySlides fade">
-      <img src="https://5.imimg.com/data5/SELLER/Default/2020/9/MJ/AF/UK/104567938/diwali-crackers-gift-boxes-1000x1000.jpeg">
-      <div class="text">Celebration Packs</div>
-    </div>
-    <div class="mySlides fade">
-      <img src="https://img.freepik.com/premium-photo/children-bursting-firecrackers-diwali-celebrations-diwali-firework-diwali-images_1037362-606.jpg?w=2000">
-      <div class="text">Kids Safe Crackers</div>
-    </div>
-    <div class="mySlides fade">
-      <img src="https://media.istockphoto.com/photos/indian-family-celebrating-diwali-festival-with-fire-crackers-picture-id698710824?k=20&m=698710824&s=612x612&w=0&h=rmuV9NO-7D1ClGOksWR_CHvnibo4BJaOYw9QVpEQ6Tc=" style="width:100%">
-      <div class="text">Family Combos</div>
-    </div>
-
-
-<div class="mySlides fade">
-  <img src="https://img.freepik.com/premium-photo/fireworks-display-top-black-background-sparkler_259293-26352.jpg" style="width:100%">
-  <div class="text">Sparklers</div>
-</div>
-<div class="mySlides fade">
-  
-  <img src="https://2.bp.blogspot.com/-_2_nnzO8l1w/UmaLEUJT1gI/AAAAAAAAJ7A/HFYYWp_A298/s400/diwali_gifts_express1._diwali-crackers-kaju-sweet-with-mix-roses.jpg" style="width:100%">
-  <div class="text">Premium Gift Packs</div>
-</div>
-<div class="mySlides fade" >
-
-  <img src="https://img.freepik.com/premium-vector/diwali-sale-offers-poster-design-with-festival-crackers_1017-10769.jpg" style="width:100%">
-  <div class="text">Last-minute Offers</div>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <a class="prev" onclick="plusSlides(-1)">❮</a>
-    <a class="next" onclick="plusSlides(1)">❯</a>
+  <div style="height:48px"></div>
+  <header>
+    <div class="logo">🔥 Diwali Cracker Shop 🔥</div>
+    <div style="flex:1"></div>
+    <div id="userArea"></div>
+  </header>
+  <body>
+    <div class="slideshow-container">
+  <div class="mySlides fade">
+    <img src="https://5.imimg.com/data5/SELLER/Default/2020/9/MJ/AF/UK/104567938/diwali-crackers-gift-boxes-1000x1000.jpeg"
+         onclick="filterByCategory('Celebration Packs')" />
+    <div class="text">Celebration Packs</div>
   </div>
+
+  <div class="mySlides fade">
+    <img src="https://img.freepik.com/premium-photo/children-bursting-firecrackers-diwali-celebrations-diwali-firework-diwali-images_1037362-606.jpg?w=2000"
+         onclick="filterByCategory('Kids Safe Crackers')" />
+    <div class="text">Kids Safe Crackers</div>
+  </div>
+
+  <div class="mySlides fade">
+    <img src="https://media.istockphoto.com/photos/indian-family-celebrating-diwali-festival-with-fire-crackers-picture-id698710824?k=20&m=698710824&s=612x612&w=0&h=rmuV9NO-7D1ClGOksWR_CHvnibo4BJaOYw9QVpEQ6Tc="
+         onclick="filterByCategory('Family Combos')" />
+    <div class="text">Family Combos</div>
+  </div>
+
+  <div class="mySlides fade">
+    <img src="https://img.freepik.com/premium-photo/fireworks-display-top-black-background-sparkler_259293-26352.jpg"
+         onclick="filterByCategory('Sparklers')" />
+    <div class="text">Sparklers</div>
+  </div>
+
+  <div class="mySlides fade">
+    <img src="https://2.bp.blogspot.com/-_2_nnzO8l1w/UmaLEUJT1gI/AAAAAAAAJ7A/HFYYWp_A298/s400/diwali_gifts_express1._diwali-crackers-kaju-sweet-with-mix-roses.jpg"
+         onclick="filterByCategory('Premium Gift Packs')" />
+    <div class="text">Premium Gift Packs</div>
+  </div>
+
+  <div class="mySlides fade">
+    <img src="https://img.freepik.com/premium-vector/diwali-sale-offers-poster-design-with-festival-crackers_1017-10769.jpg"
+         onclick="filterByCategory('Last-minute Offers')" />
+    <div class="text">Last-minute Offers</div>
+  </div>
+
+  <a class="prev" onclick="plusSlides(-1)">❮</a>
+  <a class="next" onclick="plusSlides(1)">❯</a>
+</div>
+
+
+   
   <div class="dot-container">
     <span class="dot" onclick="currentSlide(1)"></span> 
     <span class="dot" onclick="currentSlide(2)"></span> 
     <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span> 
+    <span class="dot" onclick="currentSlide(5)"></span> 
+    <span class="dot" onclick="currentSlide()"></span>
   </div>
+</body>
 
-  <!-- Product Cards -->
-  <div class="product-container" id="productContainer"></div>
-
- 
-  
-   <!-- Cart Modal -->
-  <div class="modal" id="cartModal">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeCart()">X</button>
-      <h2>🛒 Your Cart</h2>
-      <div id="cartItemsList"></div>
-      <h3 id="cartTotal"></h3>
+  <div class="hero">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="display:flex;align-items:center;gap:12px">
+        <h2 style="margin:0">Festival Offers</h2>
+        <small class="small">— Limited time combos & family packs</small>
+      </div>
+      <div class="carousel" id="offers"></div>
+      <div class="cats" id="categories"></div>
     </div>
   </div>
 
+  <main>
+    <section>
+      <h3>Popular Crackers</h3>
+      <div class="grid" id="products"></div>
+    </section>
+  </main>
+
+  <button class="cart-btn" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden>
+    <h3>Your Cart</h3>
+    <div class="cart-list" id="cartList"></div>
+    <div style="padding-top:10px;border-top:1px solid #eee">
+      <div class="row" style="display:flex;justify-content:space-between;align-items:center">
+        <div>Subtotal</div><div id="subtotal">₹0</div>
+      </div>
+      <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <div>Delivery (COD)</div><div>₹100</div>
+      </div>
+      <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700">
+        <div>Total</div><div id="total">₹0</div>
+      </div>
+      <div style="margin-top:8px"><small class="small">We charge ₹100 as delivery/COD handling to avoid fraud.</small></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn" id="checkoutBtn">Place Order</button>
+        <button class="btn ghost" id="closeCart">Close</button>
+      </div>
+      <div class="shop-info">
+        <div><strong>Lula CrackerShop</strong></div>
+        <div class="small">123 Festive Lane, Celebration City</div>
+        <div style="margin-top:6px"><a href="#" id="mapLink">Open in Google Maps</a></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-back" id="modalBack">
+    <div class="modal" id="authModal">
+      <h3 id="authTitle">Login</h3>
+      <div id="authForms">
+        <div id="loginForm">
+          <div class="field"><label>Email or Phone</label><input class="input" id="loginId"></div>
+          <div class="field"><label>Password</label><input class="input" id="loginPass" type="password"></div>
+          <div style="display:flex;gap:8px"><button class="btn" id="doLogin">Login</button><button class="btn ghost" id="showRegister">Register</button></div>
+        </div>
+        <div id="registerForm" style="display:none">
+          <div class="field"><label>Name</label><input class="input" id="regName"></div>
+          <div class="field"><label>Phone</label><input class="input" id="regPhone"></div>
+          <div class="field"><label>Email</label><input class="input" id="regEmail"></div>
+          <div class="field"><label>Password</label><input class="input" id="regPass" type="password"></div>
+          <div class="field"><label>Address</label><input  class="input" type="text" id="regAddress" placeholder="Address (Required)"></div>
+          <div style="display:flex;gap:8px"><button class="btn" id="doRegister">Create account</button><button class="btn ghost" id="showLogin">Back</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-back" id="otpBack">
+    <div class="modal" id="otpModal">
+      <h3>Enter OTP</h3>
+      <div class="field"><label>OTP (4 digits)</label><input class="input" id="otpInput"></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="verifyOtpBtn">Verify</button><button class="btn ghost" id="cancelOtp">Cancel</button></div>
+    </div>
+  </div>
+
+  <div id="orderArea" style="max-width:900px;margin:18px auto"></div>
+  <!-- Order Confirmation Popup -->
+<div class="modal-back" id="confirmModalBack" style="display:none; align-items:center; justify-content:center;">
+  <div class="modalCon" style="min-width: 320px; max-width: 400px;width:90%; padding: 20px; border-radius: 12px; background: white;">
+    <h3>Confirm Order</h3>
+    <p>Are you sure you want to place this order?</p>
+    <div style="display:flex; gap: 12px; justify-content: flex-end;">
+      <button class="btn ghost" id="cancelOrderBtn">Cancel</button>
+      <button class="btn" id="confirmOrderBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+   <!-- Product Details Popup -->
+<div id="productModal" class="modal1">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <img id="modalImg" src="" alt="" style="width: 100%; border-radius: 10px; margin-bottom: 10px;">
+    <h2 id="modalName"></h2>
+    <p id="modalDesc"></p>
+    <p><strong>Price:</strong> ₹<span id="modalPrice"></span></p>
+    <button class="btn" id="addToCartBtn">Add to Cart</button>
+  </div>
+</div>
+
   <script>
-    /* --- Slideshow --- */
-    let slideIndex = 1;
-    showSlides(slideIndex);
-    function plusSlides(n) { showSlides(slideIndex += n); }
-    function currentSlide(n) { showSlides(slideIndex = n); }
-    function showSlides(n) {
-      let i, slides = document.getElementsByClassName("mySlides"),
-          dots = document.getElementsByClassName("dot");
-      if (n > slides.length) slideIndex = 1;
-      if (n < 1) slideIndex = slides.length;
-      for (i = 0; i < slides.length; i++) slides[i].style.display = "none";
-      for (i = 0; i < dots.length; i++) dots[i].classList.remove("active");
-      slides[slideIndex-1].style.display = "block";
-      dots[slideIndex-1].classList.add("active");
-    }
+   // --------- Slideshow ---------
+  let slideIndex = 1;
+  showSlides(slideIndex);
 
-    /* --- Products + Cart --- */
+  function plusSlides(n) {
+    showSlides(slideIndex += n);
+  }
+  function currentSlide(n) {
+    showSlides(slideIndex = n);
+  }
+  function showSlides(n) {
+    let i;
+    const slides = document.getElementsByClassName("mySlides");
+    const dots = document.getElementsByClassName("dot");
+    if (n > slides.length) { slideIndex = 1; }
+    if (n < 1) { slideIndex = slides.length; }
+    for (i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    for (i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+    slides[slideIndex - 1].style.display = "block";
+    if(dots[slideIndex-1]) dots[slideIndex - 1].className += " active";
+  }
+    // --- Sample data
+    const SHOP = {name:'Your Shop Name',lat:12.9716,lng:77.5946}; // example coords
+    const CATEGORIES = ['Family Combos','Celebration Packs','Kids Safe Crackers','Sparklers','Premium Gift Packs','Last-minute Offers'];
     const PRODUCTS = [
-      { id: 1, name: "Small Sparklers (10 cm)", mrp: 200, price: 50, img: "https://tse4.mm.bing.net/th/id/OIP.YzXj6XyBEpPtecC30MRu-wHaHa" },
-      { id: 2, name: "Medium Sparklers (15 cm)", mrp: 250, price: 120, img: "https://skrpyropark.com/wp-content/uploads/2025/01/10-Cm-green.png" },
-      { id: 3, name: "Large Sparklers (20 cm)", mrp: 300, price: 220, img: "https://i1.wp.com/weddingsparklersusa.com/wp-content/uploads/2013/11/showtime-36-sparklers-new-1020.jpg" },
-      { id: 4, name: "Colored Sparklers", mrp: 200, price: 150, img: "https://billwebstudio.com/projects/Zamshin/buysparklers/wp-content/uploads/2020/05/NeonSparklers_web.jpg" },
-      { id: 5, name: "Zigzag Sparklers", mrp: 250, price: 120, img: "https://tse3.mm.bing.net/th/id/OIP.MD6CgvO3qcOFBTFybk6YxQHaHa" },
-      { id: 6, name: "Floral Sparklers", mrp: 300, price: 220, img: "https://tse4.mm.bing.net/th/id/OIP.2eT2clLMY77HHIZUhTxeYgHaE8" }
+       {id:1,name:'Family Combo A',price:450,mrp:1020,cat:'Family Combos',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1600180758890-7a2d8b90f1f4?auto=format&fit=crop&w=600&q=60'},
+      {id:2,name:'Sparkler Set (10)',price:120, mrp:520,desc: "A pack of 10 colorful sparklers for kids.",cat:'Sparklers',img:'https://images.unsplash.com/photo-1601758123927-45feb0d4a4b2?auto=format&fit=crop&w=600&q=60'},
+      {id:3,name:'Kids Safe Pack',price:220,mrp:420,cat:'Kids Safe Crackers',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=600&q=60'},
+      {id:4,name:'Premium Rockets',price:350,mrp:920,cat:'Premium Gift Packs',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1602810312242-3b4b486c9c02?auto=format&fit=crop&w=600&q=60'},
+      {id:5,name:'Celebration Mega Pack',price:999,mrp:2020,cat:'Celebration Packs',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=60'},
+      {id:6,name:'Last Minute Combo',price:299,mrp:920,cat:'Last-minute Offers',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1541534401786-8b6f58c9e1c6?auto=format&fit=crop&w=600&q=60'}
     ];
-    let CART = {};
-    const productContainer = document.getElementById("productContainer");
 
-    function renderProducts() {
-      productContainer.innerHTML = "";
-      PRODUCTS.forEach(p => {
-        const qty = CART[p.id] || 0;
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <img src="${p.img}" alt="${p.name}">
-          <h3>${p.name}</h3>
-          <div class="price">
-            <span class="mrp">₹${p.mrp}</span>
-            <span class="actual">₹${p.price}</span>
-          </div>
-          <div id="controls-${p.id}">
-            ${ qty === 0
-              ? `<button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>`
-              : `
-                <div class="qty-controls">
-                  <button onclick="changeQty(${p.id}, -1)">-</button>
-                  <span>${qty}</span>
-                  <button onclick="changeQty(${p.id}, 1)">+</button>
-                </div>
-                <button class="btn ghost" onclick="goToCart()">Go to Cart</button>
-              `
-            }
-          </div>
-        `;
-        productContainer.appendChild(card);
-      });
-      updateCartSummary();
-    }
-    function addToCart(id) { CART[id] = 1; renderProducts(); }
-    function changeQty(id, delta) {
-      if (!CART[id]) CART[id] = 0;
-      CART[id] += delta;
-      if (CART[id] <= 0) delete CART[id];
-      renderProducts();
-    }
-    function updateCartSummary() {
-      const totalItems = Object.values(CART).reduce((a, b) => a + b, 0);
-      document.getElementById("cartItems").textContent = `${totalItems} items`;
-    }
-    function closeCart(){
-      document.getElementById("cartModal").style.display="none";
-    }
-    function goToCart(){
-      const cartList=document.getElementById("cartItemsList");
-      const cartTotal=document.getElementById("cartTotal");
-      cartList.innerHTML="";
-      let total=0;
-      for(const [id,qty] of Object.entries(CART)){
-        const product=PRODUCTS.find(p=>p.id==id);
-        const item=document.createElement("div");
-        item.className="cart-item";
-        item.innerHTML=`
-          <img src="${product.img}" alt="${product.name}">
-          <div class="cart-item-info">
-            <strong>${product.name}</strong><br>
-            Qty: ${qty} × ₹${product.price}
-          </div>
-          <div>₹${qty*product.price}</div>
-        `;
-        cartList.appendChild(item);
-        total+=qty*product.price;
-      }
-      cartTotal.textContent="Total: ₹"+total;
-      document.getElementById("cartModal").style.display="flex";
-    }
+    // --- Basic storage helpers (simulate DB)
+    function ls(key, val){ if(val===undefined) return JSON.parse(localStorage.getItem(key)||'null'); localStorage.setItem(key,JSON.stringify(val)); }
+    function toast(msg){ alert(msg) }
 
-    // Initial Render
+    // --- Render offers & categories & products
+    const offersEl = document.getElementById('offers');
+    offersEl.innerHTML = `
+      <div class="offer"><strong>Family Combo Sale</strong><div class="small">Flat 20% off on Family Combos</div></div>
+      <div class="offer"><strong>Free Sparklers</strong><div class="small">Buy two packs, get sparklers</div></div>
+    `;
+
+    const catsEl = document.getElementById('categories');
+    CATEGORIES.forEach(c=>{ const b = document.createElement('div'); b.className='cat'; b.textContent=c; b.onclick=()=>filterByCategory(c); catsEl.appendChild(b) });
+
+    const productsEl = document.getElementById('products');
+    function renderProducts(filter){ productsEl.innerHTML=''; PRODUCTS.filter(p=>!filter||p.cat===filter).forEach(p=>{
+      const d=document.createElement('div');d.className='card'; d.innerHTML=`<img src="${p.img}" alt="${p.name}"><div style="font-weight:600">${p.name}</div>
+      <div class="small">₹${p.price}</div> <div class="mrp">₹${p.mrp}</div><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn" data-id="${p.id}">Add</button><button class="btn ghost" data-id="${p.id}">Details</button></div>`;
+      productsEl.appendChild(d);
+    }); }
     renderProducts();
+    function filterByCategory(c){ renderProducts(c) }
+
+    // --- Cart logic
+    let CART = ls('cart') || [];
+    function saveCart(){ ls('cart',CART); updateCartUI(); }
+    function addToCart(id){ const p = PRODUCTS.find(x=>x.id==id); const item = CART.find(i=>i.id==id); if(item) item.qty++; else CART.push({id:p.id,name:p.name,price:p.price,qty:1}); saveCart(); toast('Added to cart') }
+    function removeFromCart(id){ CART = CART.filter(i=>i.id!=id); saveCart(); }
+    function changeQty(id,delta){ const it=CART.find(i=>i.id==id); if(!it) return; it.qty=Math.max(0,it.qty+delta); if(it.qty===0) removeFromCart(id); saveCart(); }
+
+    document.addEventListener('click',e=>{
+      if(e.target.matches('.btn') && e.target.dataset && e.target.dataset.id){ const id=Number(e.target.dataset.id); if(e.target.textContent.trim()==='Add') addToCart(id); }
+    });
+
+    // cart drawer
+    const cartBtn = document.getElementById('openCart'); const cartDrawer=document.getElementById('cartDrawer'); const cartList=document.getElementById('cartList');
+    document.getElementById('closeCart').onclick=()=>cartDrawer.classList.remove('open'); cartBtn.onclick=()=>{ cartDrawer.classList.toggle('open'); updateCartUI(); }
+
+    function updateCartUI(){ document.getElementById('cartCount').textContent = CART.reduce((s,i)=>s+i.qty,0);
+      cartList.innerHTML=''; let sub=0; CART.forEach(i=>{ sub+=i.price*i.qty; const el=document.createElement('div'); el.className='cart-item'; el.innerHTML=`<div style="flex:1"><div style="font-weight:600">${i.name}</div><div class="small">₹${i.price} x ${i.qty}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn" data-action="plus" data-id="${i.id}">+</button><button class="btn ghost" data-action="minus" data-id="${i.id}">-</button></div>`; cartList.appendChild(el);
+      });
+      document.getElementById('subtotal').textContent = '₹'+sub; document.getElementById('total').textContent = '₹'+(sub+ (CART.length?100:0));
+    }
+    cartList.addEventListener('click',e=>{ const id=Number(e.target.dataset.id); if(e.target.dataset.action==='plus') changeQty(id,1); if(e.target.dataset.action==='minus') changeQty(id,-1); })
+    updateCartUI();
+
+    // --- Auth (simulate users in localStorage)
+    let CURRENT_USER = ls('user') || null;
+    function renderUserArea(){ const ua=document.getElementById('userArea'); ua.innerHTML=''; if(CURRENT_USER){ ua.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><div>${CURRENT_USER.name}</div><button class="btn ghost" id="logoutBtn">Logout</button></div>`;
+     document.getElementById('logoutBtn').onclick=()=>{CURRENT_USER=null; ls('user',null); renderUserArea();}; } 
+     else { ua.innerHTML=`<button class="btn" id="openAuth">Login/Register</button>`; document.getElementById('openAuth').onclick=openLogin; } }
+    renderUserArea();
+
+    const modalBack=document.getElementById('modalBack'); const loginForm=document.getElementById('loginForm'); const registerForm=document.getElementById('registerForm');
+    document.getElementById('showRegister').onclick=()=>{loginForm.style.display='none';registerForm.style.display='block';document.getElementById('authTitle').textContent='Register'}
+    document.getElementById('showLogin').onclick=()=>{loginForm.style.display='block';registerForm.style.display='none';document.getElementById('authTitle').textContent='Login'}
+
+    function openLogin(){ modalBack.classList.add('open'); }
+    modalBack.onclick=(e)=>{ if(e.target===modalBack) modalBack.classList.remove('open'); }
+
+   document.getElementById('doRegister').onclick = () => {
+  const name = document.getElementById('regName').value.trim(); 
+  const phone = document.getElementById('regPhone').value.trim(); 
+  const email = document.getElementById('regEmail').value.trim(); 
+  const address = document.getElementById('regAddress').value.trim();
+  const pass = document.getElementById('regPass').value;
+
+  if (!name || !phone || !pass) {
+    toast('Please fill name, phone & password');
+    return;
+  }
+
+  if (!address) {
+    toast('Please enter address');
+    return;
+  }
+
+  let users = ls('users') || []; 
+  if (users.find(u => u.phone === phone)) {
+    toast('Phone already registered');
+    return;
+  }
+
+  const u = { id: Date.now(), name, phone, email, password: pass, address }; 
+  users.push(u); 
+  ls('users', users); 
+  CURRENT_USER = u; 
+  ls('user', CURRENT_USER); 
+  renderUserArea(); 
+  modalBack.classList.remove('open'); 
+  toast('Registered & logged in');
+};
+
+    document.getElementById('doLogin').onclick=()=>{
+      const id=document.getElementById('loginId').value.trim(); const pass=document.getElementById('loginPass').value;
+      let users = ls('users')||[]; const u = users.find(x=>x.phone===id||x.email===id);
+      if(!u || u.password!==pass){toast('Invalid credentials');return}
+      // send 4-digit OTP (simulated)
+      const otp = String(Math.floor(1000+Math.random()*9000)); ls('pendingOtp',{for:'login',phone:u.phone,otp}); alert('Simulated SMS OTP to '+u.phone+': '+otp);
+      modalBack.classList.remove('open'); showOtpModal(()=>{ CURRENT_USER=u; ls('user',CURRENT_USER); renderUserArea(); toast('Login successful'); });
+    }
+    
+
+    // OTP modal generic
+    const otpBack=document.getElementById('otpBack'); const otpInput=document.getElementById('otpInput'); function showOtpModal(onSuccess){ otpBack.classList.add('open'); document.getElementById('verifyOtpBtn').onclick=()=>{ const pending=ls('pendingOtp'); if(!pending){toast('No pending OTP'); return} if(otpInput.value.trim()===pending.otp){ ls('pendingOtp',null); otpBack.classList.remove('open'); otpInput.value=''; if(onSuccess) onSuccess(); } else toast('Incorrect OTP'); }; document.getElementById('cancelOtp').onclick=()=>{ otpBack.classList.remove('open'); } }
+
+    // --- Checkout flow
+    document.getElementById('checkoutBtn').onclick=()=>{
+      if(CART.length===0){ toast('Cart empty'); return }
+      if(!CURRENT_USER){ openLogin(); toast('Please login/register to continue'); return }
+      // create order object
+      const subtotal = CART.reduce((s,i)=>s+i.qty*i.price,0); const total = subtotal+100;
+      const order = {id:Date.now(),userId:CURRENT_USER.id,items:CART,subtotal,total,status:'otp_sent',deliveryFee:100,otp:String(Math.floor(1000+Math.random()*9000)),createdAt:new Date().toISOString()}; ls('pendingOrder',order); // simulate SMS
+      alert('Order OTP (simulated SMS) to '+CURRENT_USER.phone+': '+order.otp);
+      // show floating popup & otp modal for customer
+      showOrderPopup(order);
+      // also show OTP modal so user can enter
+      showOtpModal(()=>{ toast('OTP verified by user — waiting for executive confirmation'); document.getElementById('orderArea').innerHTML = `<div class="order-confirm"><h3>Waiting executive confirmation</h3><p class="small">Executive will call and ask OTP. You can also click <button id="simulateExec" class="btn">Simulate Executive Confirm</button></p></div>`; document.getElementById('simulateExec').onclick=()=>execConfirm(); });
+    }
+
+    function showOrderPopup(order){ // small corner popup
+      const popup = document.createElement('div'); popup.style.position='fixed'; popup.style.right='18px'; popup.style.top='76px'; popup.style.background='#fff'; popup.style.padding='10px'; popup.style.border='1px solid #eee'; popup.style.borderRadius='8px'; popup.style.boxShadow='0 6px 20px rgba(0,0,0,.08)'; popup.innerHTML=`Order ${order.id} — OTP sent`; document.body.appendChild(popup); setTimeout(()=>popup.remove(),8000);
+    }
+
+    function execConfirm(){ const pending = ls('pendingOrder'); if(!pending){ toast('No pending order'); return }
+      const code = prompt('Executive — enter OTP received from customer'); if(!code) return; if(String(code)===pending.otp){ pending.status='confirmed'; ls('pendingOrder',pending); CART=[]; saveCart(); document.getElementById('orderArea').innerHTML = renderConfirmed(pending); startEtaTimer(35); toast('Order confirmed — processing'); } else toast('Wrong OTP — cannot confirm'); }
+
+    function renderConfirmed(order){ return `<div class="order-confirm"><h2 style="color:green">Order Confirmed</h2><div><strong>Order #${order.id}</strong></div><div style="margin-top:8px">Deliver to: <strong>${CURRENT_USER.name}</strong></div><div style="margin-top:8px">Status: <span id="statusLabel">Preparing</span></div><div class="progress"><i id="progBar"></i></div><div>ETA: <span id="etaMins">--</span> minutes</div><div style="margin-top:12px"><button class="btn" id="trackBtn">Track Delivery</button></div></div>` }
+    function renderProducts(filter) {
+  productsEl.innerHTML = '';
+  PRODUCTS.filter(p => !filter || p.cat === filter).forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `
+      <img src="${p.img}" alt="${p.name}">
+      <div style="font-weight:600">${p.name}</div>
+      <div class="small"  style="color:green">₹${p.price}</div>
+      <div class="mrp">₹${p.mrp}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="btn" data-id="${p.id}">Add</button>
+        <button class="btn ghost details-btn" data-id="${p.id}">Details</button>
+      </div>
+    `;
+    productsEl.appendChild(d);
+  });
+
+  // Attach click events to Details buttons
+  document.querySelectorAll('.details-btn').forEach(btn => {
+    btn.onclick = () => showDetails(Number(btn.dataset.id));
+  });
+}
+
+
+    function startEtaTimer(mins){ let remaining = mins*60; document.getElementById('etaMins').textContent = mins; const prog = document.getElementById('progBar'); const statusLabel=document.getElementById('statusLabel'); const iv=setInterval(()=>{ remaining--; const pct = Math.max(0,((mins*60-remaining)/(mins*60))*100); prog.style.width = pct+'%'; if(remaining%60===0) document.getElementById('etaMins').textContent = Math.ceil(remaining/60);
+        if(remaining<=0){ clearInterval(iv); statusLabel.textContent='Out for Delivery'; prog.style.width='100%'; document.getElementById('trackBtn').textContent='Open Live Map'; document.getElementById('trackBtn').onclick=()=>{ window.open(`https://www.google.com/maps/search/?api=1&query=${SHOP.lat},${SHOP.lng}`,'_blank') } }
+    },1000);
+    }
+
+    // map link
+    document.getElementById('mapLink').onclick=(e)=>{ e.preventDefault(); const url=`https://www.google.com/maps/search/?api=1&query=${SHOP.lat},${SHOP.lng}`; window.open(url,'_blank') }
+
+    // helper: show initial products added interactions
+    // Add animation: fly to cart (simple)
+    function animateAdd(el){ /* stubbed for prototype */ }
+
+    // expose simple dev helpers
+    window._dev = {CART,addToCart,execConfirm};
+
+    // initial micro-binding for sample Add buttons (since created dynamically)
+    // delegate is above; but to ensure cards' Add works for new DOM, nothing else needed
+   
+  // --- Show Product Details in Modal ---
+function showDetails(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+
+  // Fill modal with product info
+  document.getElementById('modalImg').src = product.img;
+  document.getElementById('modalName').textContent = product.name;
+  document.getElementById('modalDesc').textContent = product.desc || "No description available.";
+  document.getElementById('modalPrice').textContent = product.price;
+
+  // Show modal
+  document.getElementById('productModal').style.display = 'flex';
+
+  // Handle Add to Cart from modal
+  document.getElementById('addToCartBtn').onclick = () => addToCart(product.id);
+}
+
+// --- Close Product Modal ---
+document.getElementById('closeModal').onclick = () => {
+  document.getElementById('productModal').style.display = 'none';
+};
+
+// --- Close when clicking outside the modal ---
+window.addEventListener('click', function(event) {
+  const modal = document.getElementById('productModal');
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+
   </script>
+
+
+<!-- Include EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+// --- Firebase Config ---
+const firebaseConfig = {
+  apiKey: "AIzaSyDoBD3-WtgUtE1_Oj8RCXqjrpByxGH0KVE",
+  authDomain: "diwali-crackers-online.firebaseapp.com",
+  projectId: "diwali-crackers-online",
+  storageBucket: "diwali-crackers-online.appspot.com",
+  messagingSenderId: "909402560931",
+  appId: "1:909402560931:web:b656a500e93fbb6156a216",
+  measurementId: "G-HME5F4EWW6"
+};
+
+// --- Init Firebase ---
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// --- Init EmailJS ---
+emailjs.init("t3VWFM2SVOU98wr1g"); // your public key
+
+// --- EmailJS Service & Template IDs ---
+const SERVICE_ID = "service_7z3gzlm";
+const TEMPLATE_ID = "template_cdwqzos";
+
+const confirmModalBack = document.getElementById("confirmModalBack");
+const cancelOrderBtn = document.getElementById("cancelOrderBtn");
+const confirmOrderBtn = document.getElementById("confirmOrderBtn");
+
+
+
+
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+  if (!CURRENT_USER) {
+    alert("Please login first.");
+    return;
+  }
+  if (!CART || CART.length === 0) {
+    alert("Cart is empty.");
+    return;
+  }
+
+  // Show confirmation modal
+  confirmModalBack.style.display = "flex";
+});
+
+// Cancel button closes the modal without doing anything
+cancelOrderBtn.onclick = () => {
+  confirmModalBack.style.display = "none";
+};
+
+// Confirm button triggers actual order placement
+confirmOrderBtn.onclick = async () => {
+  confirmModalBack.style.display = "none";
+
+  // Calculate totals
+  const subtotal = CART.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const deliveryFee = 100;
+  const total = subtotal + deliveryFee;
+
+  // Build order object
+  const order = {
+    id: Date.now(),
+    userId: CURRENT_USER.id,
+    name: CURRENT_USER.name,
+    email: CURRENT_USER.email,
+    phone: CURRENT_USER.phone,
+    address: CURRENT_USER.address|| "No address provided",
+    items: CART.map(i => `${i.name} x ${i.qty}`),
+    subtotal,
+    deliveryFee,
+    total,
+    status: "confirmed",
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    // 1️⃣ Save order to Firestore
+    const docRef = await addDoc(collection(db, "orders"), order);
+    console.log("Order saved with ID:", docRef.id);
+
+    // 2️⃣ Send EmailJS email
+    await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+      name: order.name,
+      email: order.email,
+      phone: order.phone,
+      address: order.address,
+      items: order.items.join(", "),
+      subtotal: order.subtotal,
+      deliveryFee: order.deliveryFee,
+      total: order.total,
+      time: new Date().toLocaleString()
+    });
+    console.log("Email sent successfully.");
+
+    // 3️⃣ Clear cart & UI
+    CART = [];
+    localStorage.setItem("cart", JSON.stringify(CART));
+    updateCartUI();
+
+    alert(`🎉 Order placed successfully! Order ID: ${docRef.id}`);
+
+  } catch (err) {
+    console.error("Error saving order or sending email:", err);
+    alert("❌ Something went wrong. Please try again.");
+  }
+};
+
+</script>
+
+
+
+
 </body>
 </html>
-
-
-
-
-
