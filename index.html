@@ -335,12 +335,12 @@
     const SHOP = {name:'Your Shop Name',lat:12.9716,lng:77.5946}; // example coords
     const CATEGORIES = ['Family Combos','Celebration Packs','Kids Safe Crackers','Sparklers','Premium Gift Packs','Last-minute Offers'];
     const PRODUCTS = [
-       {id:1,name:'Family Combo A',price:450,mrp:1020,cat:'Family Combos',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1600180758890-7a2d8b90f1f4?auto=format&fit=crop&w=600&q=60'},
-      {id:2,name:'Sparkler Set (10)',price:120, mrp:520,desc: "A pack of 10 colorful sparklers for kids.",cat:'Sparklers',img:'https://images.unsplash.com/photo-1601758123927-45feb0d4a4b2?auto=format&fit=crop&w=600&q=60'},
-      {id:3,name:'Kids Safe Pack',price:220,mrp:420,cat:'Kids Safe Crackers',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=600&q=60'},
-      {id:4,name:'Premium Rockets',price:350,mrp:920,cat:'Premium Gift Packs',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1602810312242-3b4b486c9c02?auto=format&fit=crop&w=600&q=60'},
-      {id:5,name:'Celebration Mega Pack',price:999,mrp:2020,cat:'Celebration Packs',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=60'},
-      {id:6,name:'Last Minute Combo',price:299,mrp:920,cat:'Last-minute Offers',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1541534401786-8b6f58c9e1c6?auto=format&fit=crop&w=600&q=60'}
+       {id:1,name:'Family Combo A',price:450,available: true,mrp:1020,cat:'Family Combos',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1600180758890-7a2d8b90f1f4?auto=format&fit=crop&w=600&q=60'},
+      {id:2,name:'Sparkler Set (10)',price:120,available: true, mrp:520,desc: "A pack of 10 colorful sparklers for kids.",cat:'Sparklers',img:'https://images.unsplash.com/photo-1601758123927-45feb0d4a4b2?auto=format&fit=crop&w=600&q=60'},
+      {id:3,name:'Kids Safe Pack',price:220,available: false,mrp:420,cat:'Kids Safe Crackers',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=600&q=60'},
+      {id:4,name:'Premium Rockets',price:350,available: true,mrp:920,cat:'Premium Gift Packs',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1602810312242-3b4b486c9c02?auto=format&fit=crop&w=600&q=60'},
+      {id:5,name:'Celebration Mega Pack',price:999,available: true,mrp:2020,cat:'Celebration Packs',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=60'},
+      {id:6,name:'Last Minute Combo',price:299,available: true,mrp:920,cat:'Last-minute Offers',desc: "A pack of 10 colorful sparklers for kids.",img:'https://images.unsplash.com/photo-1541534401786-8b6f58c9e1c6?auto=format&fit=crop&w=600&q=60'}
     ];
 
     // --- Basic storage helpers (simulate DB)
@@ -369,7 +369,26 @@
     // --- Cart logic
     let CART = ls('cart') || [];
     function saveCart(){ ls('cart',CART); updateCartUI(); }
-    function addToCart(id){ const p = PRODUCTS.find(x=>x.id==id); const item = CART.find(i=>i.id==id); if(item) item.qty++; else CART.push({id:p.id,name:p.name,price:p.price,qty:1}); saveCart(); toast('Added to cart') }
+    
+    function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id == id);
+  
+  if (!p || p.available === false) {
+    alert("Sorry, this product is not available.");
+    return;
+  }
+
+  const item = CART.find(i => i.id == id);
+  if (item) {
+    item.qty++;
+  } else {
+    CART.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+  }
+
+  saveCart();
+  toast('Added to cart');
+}
+
     function removeFromCart(id){ CART = CART.filter(i=>i.id!=id); saveCart(); }
     function changeQty(id,delta){ const it=CART.find(i=>i.id==id); if(!it) return; it.qty=Math.max(0,it.qty+delta); if(it.qty===0) removeFromCart(id); saveCart(); }
 
@@ -663,6 +682,12 @@ confirmOrderBtn.onclick = async () => {
 
 </script>
 
+<footer>
+    <p>🎆 Lula Online CrackerShop – Best Festive Offers 🎆</p>
+    <p><a href="https://maps.google.com/?q=Lula CrackerShop" target="_blank" >📍 Find us on Google Maps</a></p>
+  </footer>
+</body>
+</html>
 
 
 
