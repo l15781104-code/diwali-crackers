@@ -10,7 +10,74 @@
     body{margin:0;background:var(--bg);color:#111}
     header{position:sticky;top:48px;background:#fff;padding:12px 16px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:12px;z-index:5}
     .logo{font-weight:700;color:var(--accent)}
-    .hero{padding:18px;background:linear-gradient(90deg,#fff 0,#f8fbff 100%)}
+    .hero{padding:18px;background:linear-gradient(90deg,#fff 0,#f8fbff 100%)}<!DOCTYPE html>
+<html>
+<head>
+  <title>Firebase SMS OTP</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+</head>
+<body>
+  <h2>Phone OTP Login</h2>
+
+  <input type="text" id="phoneNumber" placeholder="+91XXXXXXXXXX">
+  <div id="recaptcha-container"></div>
+  <button id="sendOtpBtn">Send OTP</button>
+
+  <br><br>
+
+  <input type="text" id="otpCode" placeholder="Enter OTP">
+  <button id="verifyOtpBtn">Verify OTP</button>
+
+  <script>
+    // --- Firebase Config ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyDoBD3-WtgUtE1_Oj8RCXqjrpByxGH0KVE",
+      authDomain: "diwali-crackers-online.firebaseapp.com",
+      projectId: "diwali-crackers-online",
+      storageBucket: "diwali-crackers-online.appspot.com",
+      messagingSenderId: "909402560931",
+      appId: "1:909402560931:web:b656a500e93fbb6156a216",
+      measurementId: "G-HME5F4EWW6"
+    };
+
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container');
+
+    document.getElementById("sendOtpBtn").onclick = function() {
+      const phone = document.getElementById("phoneNumber").value;
+      const appVerifier = window.recaptchaVerifier;
+
+      auth.signInWithPhoneNumber(phone, appVerifier)
+        .then((confirmationResult) => {
+          window.confirmationResult = confirmationResult;
+          alert("OTP sent!");
+        })
+        .catch((error) => {
+          console.error(error);
+          alert(error.message);
+        });
+    };
+
+    document.getElementById("verifyOtpBtn").onclick = function() {
+      const otp = document.getElementById("otpCode").value;
+      window.confirmationResult.confirm(otp)
+        .then((result) => {
+          alert("Phone verified!");
+          console.log(result.user);
+        })
+        .catch((error) => {
+          alert("Invalid OTP");
+          console.error(error);
+        });
+    };
+  </script>
+</body>
+</html>
+
     .carousel{display:flex;gap:12px;overflow:auto;padding-bottom:8px}
     .offer{min-width:260px;background:linear-gradient(135deg,#ffe9e9,#fff);padding:14px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
     .cats{display:flex;gap:10px;padding:12px 0;overflow:auto}
@@ -515,3 +582,4 @@ window.addEventListener('click', function(event) {
 
 </body>
 </html>
+
