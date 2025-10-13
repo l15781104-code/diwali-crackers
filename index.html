@@ -110,18 +110,54 @@
     <aside class="filters" id="filters">
       <h3 style="margin-top:0">Categories</h3>
       <div class="category-list">
-        <button class="category-btn" onclick="setCategory('all')"><img src="https://i.imgur.com/z7k8ncc.png"><span>All</span></button>
-        <button class="category-btn" onclick="setCategory('sparklers')"><img src="https://i.imgur.com/Wv5S4Iv.jpg"><span>Sparklers</span></button>
-        <button class="category-btn" onclick="setCategory('Celebration Packs')"><img src="https://i.imgur.com/oehYF3z.jpg"><span>Celebration Packs</span></button>
-        <button class="category-btn" onclick="setCategory('Kids Safe Crackers')"><img src="https://i.imgur.com/xoBpcYH.jpg"><span>Kids Safe Crackers</span></button>
-        <button class="category-btn" onclick="setCategory('Family Combos')"><img src="https://i.imgur.com/E2kCzKw.jpg"><span>Family Combos</span></button>
+        <button class="category-btn" onclick="setCategory('all')">
+  <img src="https://i.imgur.com/z7k8ncc.png"><span>All</span>
+</button>
+<button class="category-btn" onclick="setCategory('Kids Special')">
+  <img src="https://i.imgur.com/1XlqQ7L.jpg"><span>Kids Special</span>
+</button>
+<button class="category-btn" onclick="setCategory('Fancy item')">
+  <img src="https://i.imgur.com/oehYF3z.jpg"><span>Fancy item</span>
+</button>
+<button class="category-btn" onclick="setCategory('Fancy Item - Shots')">
+  <img src="https://i.imgur.com/Wv5S4Iv.jpg"><span>Fancy Item - Shots</span>
+</button>
+<button class="category-btn" onclick="setCategory('Sparkles Crackers')">
+  <img src="https://i.imgur.com/xoBpcYH.jpg"><span>Sparkles Crackers</span>
+</button>
+<button class="category-btn" onclick="setCategory('Atom Bomb')">
+  <img src="https://i.imgur.com/E2kCzKw.jpg"><span>Atom Bomb</span>
+</button>
+<button class="category-btn" onclick="setCategory('Flower pots')">
+  <img src="https://i.imgur.com/FdG9Mkc.jpg"><span>Flower pots</span>
+</button>
+<button class="category-btn" onclick="setCategory('Paper Bomb')">
+  <img src="https://i.imgur.com/6GnRZ91.jpg"><span>Paper Bomb</span>
+</button>
+<button class="category-btn" onclick="setCategory('Toy Gun and Amorces')">
+  <img src="https://i.imgur.com/Lc0Jg3p.jpg"><span>Toy Gun and Amorces</span>
+</button>
+<button class="category-btn" onclick="setCategory('Brittle Noise Series')">
+  <img src="https://i.imgur.com/0vDkVYx.jpg"><span>Brittle Noise Series</span>
+</button>
+<button class="category-btn" onclick="setCategory('Chakkar\'s')">
+  <img src="https://i.imgur.com/q1P6R5y.jpg"><span>Chakkar's</span>
+</button>
+<button class="category-btn" onclick="setCategory('Rockets')">
+  <img src="https://i.imgur.com/9kaJH1z.jpg"><span>Rockets</span>
+</button>
+<button class="category-btn" onclick="setCategory('Fancy Item')">
+  <img src="https://i.imgur.com/aXrFhLz.jpg"><span>Fancy Item</span>
+</button>
+
       </div>
       <hr style="margin:12px 0;border:none;border-top:1px solid #f3f3f3">
       <h4>Status</h4>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn ghost" onclick="setStatus('all')">Show All</button>
-        <button class="btn ghost" onclick="setStatus('items')">Available</button>
+        <button class="btn ghost" onclick="setStatus('available')">Available</button>
         <button class="btn ghost" onclick="setStatus('Offers')">Offers</button>
+        <button class="btn ghost" onclick="setStatus('items')">items</button>
       </div>
     </aside>
 
@@ -1255,6 +1291,7 @@ $('confirmOrderBtn').onclick = async () => {
   </footer>
 </body>
 </html>
+
 
 
 
